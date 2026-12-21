@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.87in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{0B555D}
+\hypersetup{colorlinks=true,urlcolor=ink,pdfauthor={Miles Wiesenthal},pdftitle={Divergence of polynomial interpolation with sublinear excess degree}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}\textsc{Erd\H os problem 1152}}\rhead{\small Approximation theory \quad / \quad Preprint}\cfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{\par\medskip{\color{ink}\large\bfseries #1}\par}
+\newcommand{\src}[1]{\par\smallskip{\small\color{ink}Lean modules\quad\texttt{#1}}\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\card}[1]{\# #1}
+\linespread{1.14}
+\begin{document}
+\raggedbottom
+{\LARGE\bfseries Divergence of polynomial interpolation\\[3pt] with sublinear excess degree\par}
+
+{\large Miles Wiesenthal}\par
+{\color{ink} Approximation theory \quad / \quad Erd\H os problem 1152 \quad / \quad Lean 4}\par
+\hd{Abstract}
+For each $n$, prescribe $n$ distinct nodes in $[-1,1]$ and allow interpolation by real polynomials of degree less than $(1+\epsilon_n)n$, where $\epsilon_n>0$ and $\epsilon_n\to0$. We construct a continuous function $f$ such that every sequence of admissible interpolants of $f$ is unbounded in absolute value almost everywhere. The exceptional null set may depend on the sequence. This gives an affirmative answer to Erd\H os problem 1152 in the formulation of the Formal Conjectures library. A finite counting argument controls the extra coefficients available to the interpolant. Iterating small changes to the data then yields a continuous limit. The accompanying Lean 4 proof verifies the stated nonconvergence problem.
+\hd{Why the extra degree matters}
+Through $n$ prescribed values at distinct nodes there is exactly one polynomial of degree at most $n-1$. Allowing even a little more degree changes the question. For example, if the degree may reach $n$, we can add any multiple of
+\[
+                    \prod_{x\in D_n}(t-x)
+\]
+without changing a single prescribed value. With $\epsilon_n=1/\sqrt n$, the number of free coefficients grows without bound. Could a careful choice of these coefficients restore convergence?
+
+The order of choices is decisive. We first see the nodes and the degree allowances. We then construct a single function. Only after this choice does the interpolator select a polynomial at each stage. The proof must control all these choices while allowing the exceptional set to vary with the resulting sequence.
+
+\hd{Historical context}
+The \href{https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/1152.lean}{annotated formal statement} identifies the question as Problem 2.42 in \emph{Some of Paul's Favorite Problems} (Budapest, 1999). It distinguishes the vanishing excess considered here from the fixed positive excess studied by P. Erd\H os, A. Kro\'o and J. Szabados, \emph{On convergent interpolatory polynomials}, J. Approx. Theory 58 (1989), 232--241.
+\vfill
+{\small\textbf{Authorship and verification.} Miles Wiesenthal reports using Astra 6.3. AI assistance included developing the argument, writing the Lean proof and preparing the manuscript. The proof has been checked locally. Independent review and priority remain open.\par}
+\newpage
+\hd{1. Statement and the one-row problem}
+Write $\mu$ for length restricted to $[-1,1]$. Fix arbitrary sets $D_n\subset[-1,1]$ of $n$ distinct real points and positive numbers $\epsilon_n\to0$. An admissible sequence consists of real polynomials $p_n$ with
+$\deg p_n<(1+\epsilon_n)n$ for $n\ge1$. The zero polynomial is allowed.
+
+\textbf{Theorem.} There exists a continuous real function $f$ on $\R$ such that for every admissible sequence interpolating $f$ on $D_n$ for each $n$,
+\[
+                   \limsup_{n\to\infty}|p_n(t)|=\infty
+                 \qquad\text{for }\mu\text{-almost every }t.
+\]
+The exceptional set can depend on the sequence. In particular $p_n(t)$ fails to converge to $f(t)$ almost everywhere, as asked in the problem.
+
+\textbf{One-row assertion.} Fix $j\ge0$, $T=j+1$ and $\delta=2^{-j-1}$. For a finite set $I$ of positive indices put
+\[
+ E(p,I)=\{t: |p_i(t)|\le T\ \text{for every }i\in I\}.
+\]
+There is $\gamma>0$ depending only on the stage such that for every $I$, every finite set $F$ of previously fixed points and every baseline function $b$, one can choose $n\ge\max(1,j)$ outside $I$ and values $v$ on $S=D_n\setminus F$, with $|v-b|\le\delta$ there, satisfying
+\[
+ \mu(E(p,I\cup\{n\}))\ge\delta
+ \quad\Longrightarrow\quad
+ \mu(E(p,I\cup\{n\}))+\gamma\le\mu(E(p,I))                     \tag{1}
+\]
+for every admissible $p$ with $p_n=v$ on $S$. The choice of $v$ precedes the choice of $p$.
+
+\textbf{Strategy.} We choose separated short intervals and one perturbation polynomial per interval. Each perturbation costs little at the nodes. At samples in the intervals the evaluation matrices have either diagonal dominance or a grouped Cauchy determinant bound. A finite grid argument controls all possible extra coefficients. Section 8 explains how to iterate (1).
+\src{Erdos1152, Construction, Solution, Audit}
+\hd{Reading guide}
+Sections 2--3 bound the number of assignments that can keep a group of samples small. Sections 4--6 construct the samples and the polynomials. Section 7 chooses the constants in dependency order. Section 8 connects the finite count to Lebesgue measure and the infinite sequence.
+\newpage
+
+\hd{2. A finite count with unrestricted coefficients}
+Consider $s$ scalars $\xi_i\in\{0,1/q,\ldots,(q-1)/q\}$. Choose $k=m+d\le s$ of their indices, with $d\le m$. Write $x$ for these $k$ coordinates, and fix the others. We ask for
+\[
+                \|b+Ax+Pc\|_\infty\le T                                  \tag{2}
+\]
+for some unrestricted $c\in\R^d$. Here $b$ may depend on the fixed coordinates, $A$ is square of size $k$, and $P$ has $d$ independent columns.
+
+For each feasible $x$, take $c$ maximizing the number of tight rows in (2). The tight rows of $P$ have rank $d$. Otherwise choose a nonzero direction annihilating them. Some other row varies, and moving in that direction to the first new boundary preserves the old equalities. Select $d$ independent tight rows $J$, let $I$ denote their complement, and record the signs at $J$. Write
+\[
+ A_{II}=A_0,\quad A_{JI}=G,\quad P_I=B,\quad P_J=V.
+\]
+For fixed $x_J$, signs and outer coordinates, eliminate $c$ using the equalities. The remaining constraints are $\|Mx_I+b'\|_\infty\le T$ with
+$M=A_0-BV^{-1}G$. Suppose for every such $J$
+\[
+ \left|\det\begin{pmatrix} A_0&B\\G&V\end{pmatrix}\right|
+       \ge L^m|\det V|,\qquad \max_i\sum_j|M_{ij}|\le qT.                 \tag{3}
+\]
+Then $|\det M|\ge L^m$. Attach to each successful $x_I$ the open cube of side $1/q$ with that lower corner. All these disjoint cubes satisfy the constraints enlarged to $2T$. By change of variables their total volume is at most $(4T/L)^m$. The two sets encoding $J$ and its positive signs have at most $4^s$ choices, and the held coordinates have $q^{s-m}$ choices. Thus the number of successful assignments is at most
+\[
+                        4^s q^s (4T/L)^m.                                \tag{4}
+\]
+
+\textbf{Diagonally dominant case.} If $A_{ii}\ge L+\sum_{j\ne i}|A_{ij}|$, a maximal coordinate gives $\|Az\|_\infty\ge L\|z\|_\infty$. Multiply by $L A^{-1}$ to obtain a necessary system with scalar matrix $L\,\mathrm{Id}$, the same threshold, and a new full-rank free matrix. Now (3) holds when $qT\ge L$.
+
+\textbf{Choice of mesh.} In the other case the matrices vary continuously with the samples in a compact product and every $d$-row minor of $P$ is nonsingular. Thus all the row sums in (3) are bounded uniformly. There are finitely many index choices. We may choose $q$ last.
+\src{Faces, Vertex, Volume, Grid, Response, Uniform}
+\newpage
+
+\hd{3. Grouped Cauchy columns}
+Use coordinates scaled so that the samples have mutual distances at least 10. Call the samples in $I$ (in increasing order) $t_i$ and those in $J$ $y_l$. All rows have nonzero weights $w(z)$. Before multiplying rows by these weights, the free columns are $1,z,\ldots,z^{d-1}$. Column $i$ among the retained perturbations has entries
+\[
+ \sum_{u\in U_i} a_{iu}\frac{t_i-u}{z-u},\qquad
+ a_{iu}\ge0,\quad |u-t_i|\le1,
+\]
+with no sample equal to a pole. Suppose $|w(t_i)|\sum_u a_{iu}\ge D$. We prove (3)'s determinant bound with $L=e^{-4}D/2$.
+
+Put $R(z)=\prod_l(z-y_l)$. In each summand replace $1/(z-u)$ by
+$R(z)/((z-u)R(u))$. The difference is a polynomial of degree less than $d$, or zero for $d=0$. This column operation kills the bottom left block. Factoring out the row weights and expanding the top left determinant by columns leaves one choice $u_i\in U_i$ per column. The corresponding unweighted term equals
+\[
+ \prod_i a_{iu_i}
+ \prod_{i<h}\frac{(t_i-t_h)(u_i-u_h)}{(t_i-u_h)(u_i-t_h)}
+ \prod_{i,l}\frac{t_i-y_l}{u_i-y_l}.                                   \tag{5}
+\]
+Indeed, pivoting on $1/(t_1-u_1)$ in the Cauchy matrix leaves entries
+\[
+ \frac{1}{t_i-u_j}\,\frac{t_1-t_i}{t_i-u_1}\,\frac{u_j-u_1}{t_1-u_j}\quad(i,j>1).
+\]
+Factor the row and column multipliers and iterate. Each pair factor with $h-i=r$ is at least
+$1-(r+1)^{-2}$, since its difference from one has numerator $(u_i-t_i)(u_h-t_h)$ and positive denominator at least $(r+1)^2$. The product over $r=1,\ldots,b$ of these lower bounds is $(b+2)/(2b+2)$. The pair product is therefore at least $2^{-m}$.
+
+For any subset $Z$ of samples put $H_Z(x)=\sum_{z\in Z\setminus\{x\}}(x-z)^{-1}$. Partial fractions cancel the cross terms for each triple, giving
+\[
+ \sum_{x\in Z}H_Z(x)^2=\sum_{x\ne z\in Z}(x-z)^{-2}\le\#Z .
+\]
+Indeed the $r$th neighbor on either side is at least $10r$ away. Subtracting the sums for $I$ from those for the whole set and using $|a-b|\le1+a^2+b^2$ yields
+$\sum_i|\sum_l(t_i-y_l)^{-1}|\le3m+d$.
+Since $1+v\le e^v$ with $v=(u_i-t_i)/(t_i-y_l)$, the last product in (5) is at least $e^{-3m-d}$. All terms have the same sign. Sum them, restore weights, and use $d\le m$ to obtain (3).
+\src{Cauchy, Energy, Separation, Damping, Interpolation, Volume}
+\newpage
+
+\hd{4. Good centers and derivative control}
+Fix a row, put $W(X)=\prod_{u\in S}(X-u)$ and, off $S$, write
+\[
+ H_S(x)=\sum_{u\in S}\frac1{x-u},\qquad V_S(x)=\sum_{u\in S}\frac1{(x-u)^2}.
+\]
+Choose $C=64/\delta$ and $h=\min(1,1/(2C))$. Outside a set of length at most $8/C$, centers $c$ avoid $S$ and satisfy $|H_S(c)|\le Cn$ and $V_S(c)\le(Cn)^2$.
+
+To see this, for $a>0$ the equation $H_S(y)=a$ has one solution $y_u$ between $u$ and its successor, allowing $+\infty$ as the last right endpoint. This follows from strict decrease and the one-sided limits. These solutions are the roots of $W-W'/a$, so comparison of the next-to-leading coefficients gives $\sum_u(y_u-u)=\#S/a$. The positive tail lies in these intervals. Reflection gives the other tail. Thus $|H_S|>a$ off the poles costs at most $2\#S/a$ in length. Put $a=Cn$ and remove intervals of radius $1/a$ about the poles. Elsewhere
+\[
+ 2a^{-1} V_S(c)\le H_S(c-1/a)-H_S(c+1/a).
+\]
+The three reciprocal-sum tails and the removed intervals cost at most $8/C$ because $\#S\le n$.
+
+At such a center all pole distances are at least $1/(Cn)$. Throughout
+$G_c=[c-h/n,c+h/n]\cap[-1,1]$ they remain at least half their center values. Hence $V_S(t)\le(2Cn)^2$ and
+$|H_S(t)-H_S(c)|\le2|t-c|V_S(c)\le Cn$.
+
+\textbf{Derivative comparison.} Fix $R\ge512$. If $u\in S$ is within $(R+2)/n$ of $t\in G_c$, put $z=2C(R+2)$ and $F_0=2C\exp(z+z^2/2+1/2)$. Then
+\[
+                  |W'(u)|\le n F_0 |W(t)|.                              \tag{6}
+\]
+In fact $|1+v|\le e^{v+v^2/2}$ by squaring and applying $1+x\le e^x$. Take the product for $v=(u-t)/(t-y)$ over $y\in S\setminus\{u\}$. The omitted exponent is $-1/2$. The result is bounded by $\exp((u-t)H_S(t)+(u-t)^2 V_S(t)/2+1/2)$. The remaining factor in $|W'(u)/W(t)|$ is $1/|t-u|\le2Cn$, proving (6).
+\textbf{Why the comparison is local.} The exponent in (6) depends on the distance bound $R$. In Section 5 we will need other nodes as far as $B/n$, where $B$ is chosen after $F_0$. Comparing at the anchor and ordering by derivative avoids any dependence of $F_0$ on $B$.
+\src{Boole, Stability, Dense}
+\newpage
+\hd{5. Dense targets and the ordering of derivatives}
+Use coordinates $X(u)=n(u+1)$ for packing. Take a maximal 1-separated subset $Y$ of $X(S)$, and assign to $x\in Y$ the weight $w_x=|W'(X^{-1}x)|$. Fix $\eta=\delta/2$, $K=2F_0D/\eta$. For sufficiently large fixed $B$, all but fewer than $\delta n/(16(R+1))$ members of $Y$ satisfy
+\[
+       \sum_{\substack{y\in Y,\ 3R<|x-y|\le B\\w_y\le w_x}}
+                    \frac1{1+|x-y|}\ \ge K.                              \tag{7}
+\]
+The order restriction is essential to our use of (6). It ensures that every retained neighbor has derivative magnitude no larger than the anchor's.
+
+\textbf{Packing proof.} For $B=2^\ell$, put $b(x,y)=\mathbf1_{|x-y|\le B}/(1+|x-y|)$. If $Z$ lies in an interval of length $2^a$ with integer $a\ge0$, then
+\[
+     4\cdot 2^a\sum_{x,y\in Z} b(x,y)
+         \ge (1+\min(a,\ell))(\# Z)^2 .                                 \tag{8}
+\]
+At $a=0$ this is immediate. Split the interval into halves with counts $u,v$, assigning a midpoint only once. Above the cutoff scale, use the two induction bounds and $2(u^2+v^2)\ge(u+v)^2$. For $1\le a\le\ell$ the cross terms contribute at least $4uv$ after scaling, giving
+$2a(u^2+v^2)+4uv\ge(a+1)(u+v)^2$.
+For the failing set $Z$, each pair at distance greater than $3R$ is counted in at least one direction whenever $b$ is nonzero. Each point has at most $6R+1$ neighbors within $3R$, including itself. The double sum is at most $(2K+6R+1)\#Z$. Take $2^a$ between $2n$ and $4n$ and then use (8) for $n\ge B$. Choosing $\ell$ sufficiently large proves (7).
+
+Discard centers within $(R+1)/n$ of the original nodes corresponding to failures. This costs at most $\delta/8$ in length. A remaining center $c$ within $R/n$ of a node has an anchor $x\in Y$ with $|X(c)-x|\le R+1$, by maximality. For such a dense center use the group $U_c$ of original nodes $v=X^{-1}y$ from (7). Then $1<n|c-v|\le B+R+1$. Choose data $\pm\eta$ there so that
+$\pm\eta/(W'(v)(t-v))>0$ throughout $G_c$. The Lagrange polynomial of these data, zero elsewhere on $S$, has magnitude at least $D$ at $t\in G_c$. Indeed (6) holds at the anchor, $w_y\le w_x$, and $n|t-v|\le2(1+|x-y|)$, so the magnitude is at least $\eta K/(2F_0)$.
+\src{Packing, Oriented, Groups, Settings, Targets}
+\newpage
+\hd{6. Sparse targets and separation}
+Choose $D$ as specified in Section 7 and set $L=e^{-4}D/2$. Take $R\ge512$ so that $512L/R\le\delta/2$, then take $B$ by Section 5 and an integer $H\ge20(B+R+5)$. These choices are independent of $n,I,F$.
+Select a maximal $H/n$-separated set of remaining good centers in $[-1,1]$ and number them in increasing order. Such sets exist by maximizing cardinality, bounded by $1+2n/H$. Write $s$ for the count. The radius-$H/n$ intervals about them cover the segment except for a set of length at most $\delta/4$.
+
+At a sparse center $c$ every node of $S$ has distance at least $R/n$. Here we construct the perturbation without trigonometric kernels. Set $z=(t-c)^2/4$ and
+\[
+       b_0=1,\qquad b_{i+1}=b_i(1-4^iz b_i).
+\]
+On the segment $0\le z\le1$. With $a_i=4^iz$ induction gives
+\[
+ 0\le b_i\le1,\qquad 1-a_i\le b_i,\qquad a_i b_i\le1.
+\]
+Indeed $a_{i+1}b_{i+1}=4a_ib_i(1-a_ib_i)$ and $b_{i+1}\ge b_i-a_i$.
+Also $\deg b_i+2\le2^{i+1}$. Choose $i$ with $2^{i+1}\le n<2^{i+2}$, $n\ge2$. The perturbation $g_c=4L b_i$ has degree less than $n$, is at least $2L$ on $G_c$, and satisfies
+$|g_c(t)|n^2(t-c)^2\le256L$ throughout the segment.
+
+If real numbers $x_i$ are 10-separated with $|x_i|\ge r\ge10$, then $\sum_i x_i^{-2}\le2/r$. On each side telescope using $1/a^2+1/(a+10)\le1/a$ for $a\ge10$. Apply this with $x_i=n(t-c_i)$. The total sparse cost at each fresh node is at most $512L/R$, and the off-diagonal row sums at sparse samples are at most $L$.
+
+The dense groups are disjoint by center separation, so their total cost is at most $\eta$. In scaled coordinates $\rho t$, $\rho=n/(B+R+5)$, all samples have separation at least 10, and each scaled pole is at distance at most 1 from its own scaled sample. The dense columns of Section 5 therefore have exactly the form in Section 3, with $w(\rho t)=W(t)$ and $a_{iv}=\eta/(|W'(v)||t_i-v|)$ in original coordinates. Indeed the Lagrange term at $t$ is $W(t)(\pm\eta)/(W'(v)(t-v))$. Each perturbation has degree at most $n$, and the sum of their absolute values at any fresh node is at most $\delta$.
+The two types can be used together. To test a group of one type we fix all scalars outside it. Their contribution is absorbed into the unrestricted offset $b$ in (2).
+\src{Sparse, Nets, Family, Groups, Settings}
+\newpage
+\hd{7. Choosing the row and using the finite count}
+Choose an integer $Q$ with $\delta Q\ge96$. Choose $D>0$ so that
+$L=e^{-4}D/2=8^{3Q}\cdot4T\cdot3Q$.
+Take $H$ from Section 6. Use a sufficiently large integer $M$ and take
+\[
+ n=HQM,\qquad k=2M,\qquad m=d=M,\qquad
+ N=n+\lfloor M/2\rfloor,\qquad r=h/n,\qquad \gamma=h/(HQ).
+\]
+We can ensure $n\ge\max(2,j,B)$, $n\notin I$, and $M\ge4\# F+4$. Since $\epsilon_n\to0$, we can ensure $\epsilon_n<1/(4HQ)$, so all admissible degrees at this row are at most $N$ and $N-\#S<d$.
+
+\textbf{Coverage.} For $E=E(p,I)$ of measure at least $\delta$, its transitions occur among roots of $p_i^2-T^2$ for $i\in I$, omitting identically zero polynomials. There are at most $\sum_{i\in I}2\lceil(1+\epsilon_i)i\rceil$ such roots. Enlarge $M$ so their radius-$2H/n$ neighborhoods cost at most $\delta/4$. At least $\delta/2$ of $E$ is covered by radius-$H/n$ intervals whose corresponding patches $G_c$ lie entirely in $E$, by the intermediate value theorem. This gives at least $\delta QM/4\ge24M$ such patches. Their lengths are at least $r$ and they are disjoint. Taking the whole segment also gives $s\ge k$, while $s\le3QM$. Thus
+\[
+ \mu(E\cap \textstyle\bigcup_c G_c)\ \ge\ 3k(2r)+\gamma.               \tag{9}
+\]
+Indeed $\gamma=Mr$.
+
+\textbf{Candidate data.} Add $\sum_c \xi_c g_c$ to the Lagrange interpolant of $b$ on $S$, with $g_c$ from Sections 5 and 6. Use this polynomial's values as the candidate assignment. Any interpolant of degree at most $N$ on $S$ for this assignment differs from the trial polynomial by $W$ times a polynomial of degree less than $d$. This follows by divisibility at each distinct root.
+
+Fix samples in the patches. For any $k$ indices of one type, the evaluations there have the form (2), with free columns $W(t)(\rho t)^i$, $0\le i<d$. Every $d$-row minor is nonzero by Vandermonde. Sections 2 and 3 give (4) uniformly for one sufficiently fine grid. The count of assignments with a successful interpolant at these samples is therefore at most (4), even if the free coefficients are chosen after the grid point. The constants give
+$8^s(4T/L)^m s\le s/(3Q)\le M<k$.
+\src{Boundary, Parameters, Design, Uniform, Solution}
+\newpage
+\hd{8. Simultaneous control and the continuous limit}
+We claim some assignment has the following property for \emph{every} interpolant $p_n$ of degree at most $N$ on the fresh nodes:
+\[
+              \sum_c\mu(G_c\cap\{|p_n|\le T\}) < 3k(2r).                 \tag{10}
+\]
+Otherwise choose one violating polynomial for each of the $q^s$ assignments. In each patch choose a point maximizing the number of these polynomials with magnitude at most $T$. The count is integer-valued with finite range. Integrating the counts on the patches and using their length bound $2r$, the resulting sum of sample counts is at least $3kq^s$.
+
+An assignment with at least $2k$ small samples has $k$ of the same type. There are at most $2^s$ subsets, so (4) bounds the total sample count by
+\[
+                2kq^s+s\,2^s4^s q^s(4T/L)^m <3kq^s.
+\]
+This contradiction proves (10). In particular no measurability assumption on the choice of interpolants is needed. Equations (9) and (10) give (1).
+
+\textbf{Finite stages.} Start with the zero function. At stage $j$ use the preceding continuous function as the baseline throughout. Start $I$ empty. Apply (1) repeatedly, adding each new row to $I$ and its nodes to $F$, never changing any already fixed value. If the final intersection has measure at least $\delta$, every intermediate intersection did too. Each step then lost at least $\gamma$ on that same polynomial sequence. More than $2/\gamma$ steps therefore force all final measures below $\delta$. The number of steps is uniform over polynomial sequences.
+
+At the end of the stage the change on the finite set of nodes has magnitude at most $\delta$ and is zero on the earlier fixed nodes. Extend it continuously to the real line with the same bound. The sum of these extensions converges uniformly to a continuous $f$ since $\sum_j 2^{-j-1}<\infty$. All assignments are preserved.
+
+For any admissible sequence interpolating $f$, the stage intersections have summable measures. By the first Borel--Cantelli lemma, almost every point lies in only finitely many. For all sufficiently large $j$, some index $n\ge j$ of the stage then gives $|p_n(t)|>j+1$. This proves the theorem. \hfill$\square$
+
+\src{Coverage, Reduction, Construction, Erdos1152, Solution}
+\medskip
+{\small\textbf{Verification and scope.} The Lean theorem \texttt{Erdos1152.erdos\_1152} proves the statement from the Formal Conjectures library. See also \href{https://www.erdosproblems.com/1152}{erdosproblems.com/1152}. This exposition follows the formal argument. Priority and independent mathematical review are separate questions.}
+\par{\small\textbf{Statement source.} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1152.lean}{\texttt{FormalConjectures/ErdosProblems/1152.lean}}. The project includes a separate statement check in \texttt{Audit.lean}.}
+\end{document}

@@ -1,0 +1,63 @@
+version: "v0.4"
+project:
+  name: "Divergence of polynomial interpolation with sublinear excess degree"
+  description: >-
+    An affirmative answer to Erdős problem 1152. For arbitrary nodes and vanishing
+    positive relative degree slack, one continuous function forces almost-everywhere
+    nonconvergence to its values for every sequence of admissible interpolants.
+  authors: ["Miles Wiesenthal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Miles Wiesenthal"]
+classification:
+  arxiv: ["math.CA"]
+  msc2020: ["41A05"]
+sources:
+  - title: "Erdős Problem 1152"
+    authors: ["The Formal Conjectures Authors"]
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/64af9ade5af4cb96ce687c68e57dfc9d61f383c4/FormalConjectures/ErdosProblems/1152.lean"
+    type: "formalization"
+    location: "https://www.erdosproblems.com/1152"
+    relationship: "adapts"
+    note: "Adapts the formal statement and supplies the proof."
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/64af9ade5af4cb96ce687c68e57dfc9d61f383c4/FormalConjectures/ErdosProblems/1152.lean"
+    relationship: "builds-on"
+    note: "The statement comes from the Formal Conjectures project."
+status:
+  scope: "Proves the stated nonconvergence result. The null set may depend on the sequence of polynomials."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["Astra 6.3 (author-reported)", "GPT-6"]
+      framework: "Codex"
+      tool_setup: "AI-assisted mathematical reasoning, Lean tactics, compiler feedback and kernel replay."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Cloud Linux environment"
+      prompting_notes: "Find an Erdős problem, construct a proof and complete a Lean formalization."
+  spend_usd: "not tracked"
+  notes: "The author directed the project. AI assistance included proof development, formalization and manuscript preparation."
+fidelity:
+  divergences: "None known relative to the cited Lean statement."
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: "Local compilation and kernel replay. Independent human review and historical priority are unresolved."
+alignment:
+  namespace: "Erdos1152"
+  statements:
+    - source: "Erdős problem 1152"
+      lean: "Erdos1152.erdos_1152"
+      module: "Solution"
+      status: "proved"
+      note: "A single function works for every sequence of admissible interpolants."
+acknowledgements: "Lean, mathlib, Formal Conjectures and the Erdős Problems database."

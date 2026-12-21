@@ -1,0 +1,58 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Erdos1152.grouped_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.pairs_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.separated_grouped_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.fresh_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.grouped_with_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.erdos_1152_of_rowEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.oneRow_of_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.rowEstimate_of_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.select_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.oneRow_of_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.dense_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.peak_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.peak_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.sparse_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.few_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.boole_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.good_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.reach_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.dense_face_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.face_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.erdos_1152_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.cover_from_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.sparse_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.dense_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.design_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.uniform_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.erdos_1152_of_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.few_directed_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.neighbor_strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.dense_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.many_patches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.Settings.select_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.Settings.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.Settings.Sites.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.Settings.Sites.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.construction_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1152.erdos_1152' depends on axioms: [propext, Classical.choice, Quot.sound]
+'published_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1152.erdos_1152 (nodes : ℕ → Finset ℝ) :
+  (∀ (n : ℕ), (nodes n).card = n) →
+    (∀ (n : ℕ), ∀ x ∈ nodes n, x ∈ Set.Icc (-1) 1) →
+      ∀ (ε : ℕ → ℝ),
+        (∀ (n : ℕ), 0 < ε n) →
+          Tendsto ε atTop (𝓝 0) →
+            ∃ f,
+              ContinuousOn f (Set.Icc (-1) 1) ∧
+                ∀ (p : ℕ → ℝ[X]),
+                  (∀ (n : ℕ), 1 ≤ n → ↑(p n).natDegree < (1 + ε n) * ↑n) →
+                    (∀ (n : ℕ), ∀ x ∈ nodes n, Polynomial.eval x (p n) = f x) →
+                      ∀ᵐ (t : ℝ) ∂volume.restrict (Set.Icc (-1) 1),
+                        ¬Tendsto (fun n => Polynomial.eval t (p n)) atTop (𝓝 (f t))
+'Erdos1152.erdos_1152' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Solution
