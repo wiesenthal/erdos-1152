@@ -16,9 +16,9 @@ Two curves hit the same three samples. Close the gap on the right and the gap on
 
 - [Read the illustrated guide](explainer/README.md)
 - [Download the film with captions (7:55)](https://raw.githubusercontent.com/wiesenthal/erdos-1152/main/explainer/erdos-1152.mp4)
-- [Download the interactive version](https://github.com/wiesenthal/erdos-1152/raw/refs/heads/main/explainer/interactive.html)
+- [Download the interactive version (ZIP)](https://raw.githubusercontent.com/wiesenthal/erdos-1152/main/explainer/erdos-1152-interactive.zip)
 
-Open the downloaded HTML file in a browser to try all three experiments offline.
+Unzip the download and open `interactive.html` in a browser to try all three experiments offline.
 
 ## How the argument works
 

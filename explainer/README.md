@@ -6,9 +6,9 @@ The blue and yellow curves agree at all three white dots. Try to close the gap o
 
 - [Download the 7:55 film](https://raw.githubusercontent.com/wiesenthal/erdos-1152/main/explainer/erdos-1152.mp4)
 - [English captions](erdos-1152.en.srt)
-- [Download the interactive guide](https://github.com/wiesenthal/erdos-1152/raw/refs/heads/main/explainer/interactive.html)
+- [Download the interactive guide (ZIP)](https://raw.githubusercontent.com/wiesenthal/erdos-1152/main/explainer/erdos-1152-interactive.zip)
 
-Open the downloaded HTML file in a browser to move the curves, test the grid and hide a peak between samples. It works offline. The film also includes captions and chapter markers.
+Unzip the download and open `interactive.html` in a browser to move the curves, test the grid and hide a peak between samples. It works offline. The [HTML source](interactive.html) is also available. The film also includes captions and chapter markers.
 
 ## One extra point is easy
 
