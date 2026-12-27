@@ -1,0 +1,590 @@
+1
+00:00:01,160 --> 00:00:04,180
+Pick a point anywhere
+between these three dots.
+
+2
+00:00:04,600 --> 00:00:09,500
+The blue curve is x to the fourth.
+The yellow one is x squared.
+
+3
+00:00:10,100 --> 00:00:13,300
+At the dots, they're exactly the same.
+
+4
+00:00:13,850 --> 00:00:18,400
+At one half, the yellow curve
+is four times too high.
+
+5
+00:00:19,280 --> 00:00:23,800
+Now give me one extra coefficient,
+and watch what I can do.
+
+6
+00:00:24,200 --> 00:00:29,800
+This cubic is zero at all three dots.
+So I can add as much of it as I like.
+
+7
+00:00:30,300 --> 00:00:34,200
+And there. I fixed the point on the right.
+
+8
+00:00:34,950 --> 00:00:38,300
+But look what happened on the left.
+
+9
+00:00:45,350 --> 00:00:47,736
+The trick works with any number of dots.
+
+10
+00:00:47,736 --> 00:00:50,600
+Just multiply together
+one factor for each dot.
+
+11
+00:00:51,100 --> 00:00:54,259
+That product vanishes
+wherever we have to match.
+
+12
+00:00:54,259 --> 00:00:56,300
+Everywhere else, it's nonzero.
+
+13
+00:00:56,950 --> 00:01:00,575
+So even with a million dots,
+I can always make one
+
+14
+00:01:00,575 --> 00:01:04,200
+more point of my choosing
+come out exactly right.
+
+15
+00:01:05,300 --> 00:01:09,800
+Now imagine doing this forever. First,
+you choose where all the dots will go.
+
+16
+00:01:10,100 --> 00:01:12,271
+One in the first row, two in the next,
+
+17
+00:01:12,271 --> 00:01:14,900
+and so on. Move them
+around however you want.
+
+18
+00:01:15,300 --> 00:01:20,900
+I get to draw one continuous curve.
+Then you choose a polynomial for each row.
+
+19
+00:01:21,400 --> 00:01:25,300
+Each polynomial has to
+hit every dot in its row.
+
+20
+00:01:26,350 --> 00:01:29,521
+With a hundred dots,
+ninety-nine degrees are enough.
+
+21
+00:01:29,521 --> 00:01:31,900
+Let's give you ten extra coefficients.
+
+22
+00:01:32,350 --> 00:01:35,022
+With a million dots,
+you get a thousand extra.
+
+23
+00:01:35,022 --> 00:01:38,450
+More and more freedom, but a
+smaller and smaller fraction.
+
+24
+00:01:39,100 --> 00:01:43,916
+Can you use that freedom to get
+closer and closer to my curve,
+
+25
+00:01:43,916 --> 00:01:47,100
+at least on some set of positive length?
+
+26
+00:01:50,460 --> 00:01:53,780
+I can keep my whole curve
+between minus one and one.
+
+27
+00:01:54,200 --> 00:01:58,600
+And whichever sequence you choose,
+pick a random spot along the interval.
+
+28
+00:01:59,100 --> 00:02:01,731
+With probability one,
+your polynomials will
+
+29
+00:02:01,731 --> 00:02:04,300
+eventually overshoot any height you name.
+
+30
+00:02:04,700 --> 00:02:08,450
+In absolute value. A hundred.
+A million. Anything.
+
+31
+00:02:15,350 --> 00:02:20,150
+But didn't we just see how to
+protect any one point? Exactly.
+
+32
+00:02:20,650 --> 00:02:25,100
+Choose your favorite point first,
+and you can make every polynomial hit it.
+
+33
+00:02:25,600 --> 00:02:27,141
+Choose the polynomials first,
+
+34
+00:02:27,141 --> 00:02:29,850
+and the points you protect
+have zero total length.
+
+35
+00:02:30,350 --> 00:02:34,300
+That's why the order of those
+choices matters so much.
+
+36
+00:02:35,250 --> 00:02:38,327
+So how do you beat every
+possible choice of coefficients?
+
+37
+00:02:38,327 --> 00:02:40,000
+Go back to the two half steps.
+
+38
+00:02:40,420 --> 00:02:43,031
+Instead of watching the whole polynomial,
+
+39
+00:02:43,031 --> 00:02:45,450
+keep track of just these two heights.
+
+40
+00:02:45,900 --> 00:02:50,550
+Make one the horizontal coordinate,
+and the other the vertical coordinate.
+
+41
+00:02:51,050 --> 00:02:54,600
+Now the entire polynomial
+is represented by one dot.
+
+42
+00:02:55,300 --> 00:02:58,037
+Turn the knob. Whatever
+you add to one height,
+
+43
+00:02:58,037 --> 00:03:01,250
+you subtract from the other.
+Their sum never changes.
+
+44
+00:03:01,900 --> 00:03:05,175
+Suppose we want both heights
+within one eighth of zero.
+
+45
+00:03:05,175 --> 00:03:07,200
+That gives us this little square.
+
+46
+00:03:07,750 --> 00:03:12,050
+Our line misses it. And we can see
+why without trying a single setting.
+
+47
+00:03:12,500 --> 00:03:15,450
+The sum is simply too big.
+
+48
+00:03:16,300 --> 00:03:19,091
+Now imagine a grid of
+possible starting pairs.
+
+49
+00:03:19,091 --> 00:03:21,700
+Which ones could you move into the square?
+
+50
+00:03:22,400 --> 00:03:26,750
+Sweep the square along that diagonal.
+Every point in this strip works.
+
+51
+00:03:27,150 --> 00:03:29,163
+Outside the strip, nothing works.
+
+52
+00:03:29,163 --> 00:03:32,700
+Even if you choose the knob
+setting after seeing the dot.
+
+53
+00:03:33,300 --> 00:03:37,500
+We've traded infinitely many possible
+replies for one picture we can count.
+
+54
+00:03:38,350 --> 00:03:41,148
+Spread the starting dots
+four times farther apart.
+
+55
+00:03:41,148 --> 00:03:43,050
+Keep the square exactly the same.
+
+56
+00:03:43,500 --> 00:03:48,050
+Now only seventeen out of two hundred
+and eighty-nine choices survive.
+
+57
+00:03:48,650 --> 00:03:51,106
+There's a catch. Those
+starting heights come
+
+58
+00:03:51,106 --> 00:03:53,450
+from the values of a continuous function.
+
+59
+00:03:53,900 --> 00:03:57,500
+How can a tiny change at the nodes
+spread the heights so far apart?
+
+60
+00:03:58,350 --> 00:04:02,850
+Look inside a gap. Here's a
+polynomial that peaks at the center.
+
+61
+00:04:03,100 --> 00:04:08,300
+Every time we raise this arch to a
+higher power, the sides fall away.
+
+62
+00:04:08,700 --> 00:04:11,929
+Scale it up. The values at
+the nodes are still tiny,
+
+63
+00:04:11,929 --> 00:04:14,600
+and the whole middle of the gap lights up.
+
+64
+00:04:17,300 --> 00:04:19,572
+What if the dots are packed together?
+
+65
+00:04:19,572 --> 00:04:22,150
+Watch what happens when we move just one.
+
+66
+00:04:22,650 --> 00:04:27,200
+Its influence at our test point might
+be positive, or it might be negative.
+
+67
+00:04:27,550 --> 00:04:30,364
+But we get to choose
+which way each dot moves.
+
+68
+00:04:30,364 --> 00:04:33,300
+Flip the signs so the
+contributions all add up.
+
+69
+00:04:33,800 --> 00:04:36,600
+The hard part is finding
+enough of these groups,
+
+70
+00:04:36,600 --> 00:04:39,400
+far enough apart,
+for any arrangement of nodes.
+
+71
+00:04:40,350 --> 00:04:44,550
+Now give each little interval
+its own peak, and its own dial.
+
+72
+00:04:44,950 --> 00:04:48,300
+The peaks overlap, so changing one
+dial can affect several heights.
+
+73
+00:04:48,300 --> 00:04:50,250
+Here's where the determinant comes in.
+
+74
+00:04:50,800 --> 00:04:53,879
+Two large effects can point
+in almost the same direction,
+
+75
+00:04:53,879 --> 00:04:55,500
+and leave you almost no area.
+
+76
+00:04:59,350 --> 00:05:04,300
+Remember our diagonal line? If it meets
+the square, we can slide to an edge.
+
+77
+00:05:04,800 --> 00:05:07,471
+Record which edge. That pins
+down the free coefficient.
+
+78
+00:05:07,471 --> 00:05:09,900
+What's left is a restriction
+on the starting dot.
+
+79
+00:05:10,450 --> 00:05:13,229
+With more coefficients,
+slide until enough independent
+
+80
+00:05:13,229 --> 00:05:15,700
+constraints are tight to
+determine all of them.
+
+81
+00:05:16,150 --> 00:05:18,737
+Count those choices, and the volume bound
+
+82
+00:05:18,737 --> 00:05:21,450
+tells you how few grid points can succeed.
+
+83
+00:05:22,350 --> 00:05:24,800
+This is where the shrinking
+fraction finally pays off.
+
+84
+00:05:24,990 --> 00:05:28,159
+For any fixed target height,
+the number of available
+
+85
+00:05:28,159 --> 00:05:31,450
+intervals grows in proportion
+to the number of nodes.
+
+86
+00:05:32,100 --> 00:05:37,050
+The number of free coefficients grows
+more slowly. So go far enough out.
+
+87
+00:05:37,550 --> 00:05:41,450
+Even after paying for every free
+coefficient, many restrictions remain.
+
+88
+00:05:42,300 --> 00:05:44,900
+There's one more trap. Failing at a finite
+
+89
+00:05:44,900 --> 00:05:47,500
+list of points says nothing about length.
+
+90
+00:05:48,100 --> 00:05:50,952
+Suppose every grid choice had a
+rescue polynomial that stayed
+
+91
+00:05:50,952 --> 00:05:53,850
+small over lots of these intervals.
+Pick one for each choice.
+
+92
+00:05:54,300 --> 00:05:58,514
+In each interval, sample where the
+most of those polynomials are small.
+
+93
+00:05:58,514 --> 00:06:00,650
+That count is at least the average.
+
+94
+00:06:01,000 --> 00:06:05,500
+Together, these samples would have more
+successes than our grid count allows.
+
+95
+00:06:06,300 --> 00:06:11,250
+So some choice defeats every rescue
+attempt on most of the test area.
+
+96
+00:06:11,600 --> 00:06:14,312
+Now shade the places
+where all the polynomials
+
+97
+00:06:14,312 --> 00:06:17,200
+we've chosen so far stay
+under the height limit.
+
+98
+00:06:17,650 --> 00:06:20,509
+The edges of that set come
+from polynomial crossings.
+
+99
+00:06:20,509 --> 00:06:23,800
+There are only finitely many,
+with a bound from the degrees.
+
+100
+00:06:24,100 --> 00:06:28,550
+Make the next intervals fine enough,
+and plenty fit inside the shading.
+
+101
+00:06:29,300 --> 00:06:31,189
+As long as enough shading remains,
+
+102
+00:06:31,189 --> 00:06:34,300
+each new row removes at least
+a fixed amount of length.
+
+103
+00:06:34,650 --> 00:06:37,133
+Different choices can
+lose different pieces.
+
+104
+00:06:37,133 --> 00:06:40,800
+But the same finite number of rows
+works against every sequence.
+
+105
+00:06:41,150 --> 00:06:45,850
+Raise the height limit, halve the
+allowed leftover length, and repeat.
+
+106
+00:06:46,250 --> 00:06:49,650
+How do we make all those
+rows belong to one curve?
+
+107
+00:06:50,300 --> 00:06:52,462
+Freeze every value we've already used.
+
+108
+00:06:52,462 --> 00:06:55,250
+Connect the new corrections
+with straight lines.
+
+109
+00:06:55,600 --> 00:06:58,739
+Start from zero. In the first
+stage, change the curve
+
+110
+00:06:58,739 --> 00:07:01,760
+by at most a half. Then a
+quarter. Then an eighth.
+
+111
+00:07:02,000 --> 00:07:06,500
+All future edits together fit
+inside a band that shrinks to zero.
+
+112
+00:07:06,900 --> 00:07:10,550
+So the limit is continuous,
+and every promise survives.
+
+113
+00:07:11,350 --> 00:07:14,243
+Now fix any sequence of
+polynomials. At each stage,
+
+114
+00:07:14,243 --> 00:07:17,250
+mark the points where the
+entire block stayed small.
+
+115
+00:07:17,700 --> 00:07:20,904
+Even if we add up every marked
+length from here to infinity,
+
+116
+00:07:20,904 --> 00:07:23,200
+the total shrinks to zero as we move down.
+
+117
+00:07:23,700 --> 00:07:28,650
+So almost every point is marked only
+finitely often. No independence needed.
+
+118
+00:07:29,050 --> 00:07:32,730
+Every later block breaks
+through its own height limit.
+
+119
+00:07:33,350 --> 00:07:35,314
+Come back to that point you picked.
+
+120
+00:07:35,314 --> 00:07:38,400
+With one extra coefficient
+you can protect it forever.
+
+121
+00:07:38,850 --> 00:07:40,957
+But even with more and more coefficients,
+
+122
+00:07:40,957 --> 00:07:44,400
+as long as their fraction tends to
+zero, here's what you can't do.
+
+123
+00:07:45,000 --> 00:07:47,271
+You can't protect a set
+of positive length,
+
+124
+00:07:47,271 --> 00:07:49,700
+even if you know the
+entire curve in advance.
+
+125
+00:07:50,350 --> 00:07:54,500
+One continuous curve. Every way of
+fitting it. Unbounded, almost everywhere.

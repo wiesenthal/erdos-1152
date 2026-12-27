@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erdős problem 1152 — Can you fix one more point?</title>
+<style>
+:root{color-scheme:dark;--bg:#080d17;--fg:#f5f5ef;--soft:#b2c1d3;--line:#25364c;--axis:#687e99;--blue:#60c1ff;--yellow:#ffd565;--green:#65e3b4;--purple:#c49fff;--rose:#ff928b}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:18px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0}
+main{width:min(1130px,91%);margin:auto;padding-bottom:30px}
+header,footer,nav,.range-head,.numbers{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer{padding:21px 0;color:var(--soft);font-size:15px}
+header{border-bottom:1px solid var(--line)}
+nav{gap:24px}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+header a,footer a{color:inherit}
+footer a{display:inline-block;margin:0 20px 12px 0}
+a:hover{color:var(--fg)}
+h1,h2,h3{font:400 clamp(36px,4.5vw,64px)/1.14 Georgia,serif;letter-spacing:-.032em;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(30px,3.4vw,47px)}
+h3,.pairpanel h2{font-size:clamp(26px,2.4vw,33px);letter-spacing:-.018em}
+p{margin:0 0 17px;color:var(--soft);text-wrap:pretty}
+strong{font-weight:580;color:var(--fg)}
+section{padding:55px 0;border-bottom:1px solid var(--line);scroll-margin-top:4px}
+#point{padding-top:33px}
+.intro{font-size:clamp(18px,1.7vw,22px);line-height:1.48;max-width:913px}
+i,.math,.eq,output{font-family:"STIX Two Math","Cambria Math","Times New Roman",serif}
+.eq{font-size:clamp(21px,2.1vw,29px);line-height:1.42;color:var(--fg);letter-spacing:0}
+.gold{color:var(--yellow)}.blue{color:var(--blue)}.green{color:var(--green)}.lilac{color:var(--purple)}
+.duo{display:grid;grid-template-columns:1.46fr 1fr;gap:6%;align-items:center}
+.duo>*{min-width:0}
+.experiment{margin:22px 0 6px}
+.pairpanel h2{margin-bottom:7px}
+.pairpanel p{font-size:17px;margin-bottom:12px}
+canvas{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+#plot,#mountain{height:clamp(266px,25vw,339px)}
+#pairs{height:clamp(266px,24vw,332px);cursor:auto}
+#mountain{cursor:auto}
+.caption{font-size:16px;color:var(--soft);margin:0;text-align:center}
+.caption.eq{font-size:clamp(20px,2.1vw,27px)}
+.caption.eq span{display:inline-block;margin:0 12px}
+#point .slider,.peak .slider{margin-top:20px}
+.slider{min-width:0}
+.range-head{font-size:16px;color:var(--soft)}
+label{color:var(--fg)}
+input[type=range]{width:100%;margin:0;min-height:40px;accent-color:var(--yellow);cursor:pointer;display:block}
+output{color:var(--yellow);font-size:22px;font-variant-numeric:tabular-nums}
+button,summary{font:inherit;cursor:pointer;color:var(--fg)}
+button{border:1px solid var(--axis);padding:10px 13px;background:transparent;border-radius:7px;font-size:16px;min-height:44px}
+button:hover{border-color:var(--yellow)}
+button[aria-pressed=true]{color:var(--yellow);border-color:var(--yellow);background:#211f19}
+.fixbuttons{display:flex;gap:9px}
+.fixbuttons button{flex:1}
+#observation,.selection{margin:15px 0 0;font-variant-numeric:tabular-nums;font-size:17px;color:var(--fg);min-height:3.25em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+summary{color:var(--blue);font-size:17px;padding:11px 0}
+details p{max-width:810px;margin:14px 0 0}
+details .slider{margin:15px 0}
+.numbers{font-variant-numeric:tabular-nums;justify-content:center;gap:1.2em}
+.count{font:400 clamp(42px,5vw,68px)/1.1 Georgia,serif;font-variant-numeric:tabular-nums;color:var(--green);margin:0 0 6px}
+.grid-demo{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:7%}
+#cloud{aspect-ratio:1;touch-action:pan-y;max-width:485px;margin:auto}
+.peak{margin-top:26px}
+.story{display:grid;grid-template-columns:1fr 2.1fr;gap:5%;margin:32px 0 0}
+.story h3{margin-bottom:0}
+.story p:last-child{margin:0}
+.story .eq{margin:16px 0;color:var(--fg)}
+.key{font-size:17px;margin-bottom:24px}
+.math{white-space:nowrap;color:var(--fg);font-size:1.07em}
+#gridinfo{min-height:4.8em}
+sub,sup{font-size:.72em;line-height:0}
+@media(max-width:860px){
+main{width:90%}.duo,.grid-demo,.story{grid-template-columns:1fr;gap:18px}
+.experiment{margin-bottom:12px;gap:25px}
+header{gap:7px;padding:16px 0}nav{gap:15px}
+section{padding:37px 0}#point{padding-top:26px}
+#plot,#pairs,#mountain{height:clamp(233px,65vw,332px)}
+.pairpanel h2{font-size:30px}
+#pairs{height:clamp(280px,75vw,324px)}
+.caption{font-size:15px}.story{margin-top:27px}body{font-size:17px}
+button{font-size:15px;padding:8px 9px}.eq{overflow-wrap:anywhere}
+#observation{min-height:3.2em}.fixbuttons{gap:8px}
+#gridinfo{min-height:4.8em}
+}
+@media(max-width:415px){
+nav{font-size:14px;gap:12px}.fixbuttons button{padding:8px 4px}
+.caption.eq span{margin:0 4px}
+.numbers{gap:.75em}
+.pairpanel .numbers{font-size:16px}
+#observation,.selection{font-size:16px}
+#observation{min-height:4.76em}
+}
+#mountain + .caption{color:var(--yellow)}
+@media(min-width:861px) and (max-height:820px){
+header{padding:15px 0}#point{padding-top:24px}
+#plot,#pairs{height:clamp(248px,33vh,280px)}
+#point .slider{margin-top:13px}.experiment{margin-top:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Erdős problem 1152</strong>
+<nav aria-label="Sections"><a href="#point">The curves</a><a href="#count">The grid</a><a href="#peak">The hidden peak</a><a href="#proof">The proof</a></nav>
+</header>
+<section id="point">
+<h1>Can you fix one more point?</h1>
+<p class="intro">Two curves pass through the same three white dots. At first, the <span class="gold">yellow curve</span> is four times as high as the <span class="blue">blue one</span> at ½. Can you close that gap without widening the one at −½?</p>
+<div class="duo experiment">
+<div class="fitpanel">
+<canvas id="plot" role="img" aria-label="The blue target and yellow fit meet at −1, 0 and 1. Move the slider to see the changes at the two midpoints."></canvas>
+<p class="caption eq"><span class="blue">f(x) = x⁴</span> <span class="gold">p(x) = x² + c(x³ − x)</span></p>
+<div class="slider"><div class="range-head"><label for="c">Move the extra intersection</label><output id="cv" for="c"></output></div>
+<input type="range" id="c" value="0" min="-1" max="1" step=".01"></div>
+<div class="fixbuttons"><button data-c="-.5">Fix −½</button><button data-c="0">Balance</button><button data-c=".5">Fix +½</button></div>
+<p id="observation" aria-live="polite"></p>
+</div>
+<div class="pairpanel">
+<h2>Two heights, one dot</h2>
+<p>The <span class="gold">yellow dot</span> records both heights of the fit. Move the slider and watch the sum.</p>
+<canvas id="pairs" role="img" aria-label="Each pair of heights lies on the diagonal a + b = ½. The blue target lies inside the square, out of reach of that line."></canvas>
+<p class="numbers"><span id="labA" class="green"></span><span id="labB" class="lilac"></span><strong>a + b = ½</strong></p>
+<p>The blue target is 1/16 at both points. Even the whole green square, where each height is within ⅛ of zero, is out of reach. The largest sum inside is ¼.</p>
+</div>
+</div>
+<details class="deriv"><summary>Why do the three white dots stay fixed?</summary>
+<p>The slider changes one number, the coefficient <i>c</i>. Its multiplier <span class="math">x³ − x = (x + 1)x(x − 1)</span> is zero at each sample. Matching those samples exactly is called <strong>interpolation</strong>.</p>
+<p class="eq">f(x) − p(x) = (x + 1)x(x − 1)(x − c)</p>
+<p>The last factor gives another match at <i>x = c</i>. At −1, 0 and 1, that match coincides with a white dot. At the two half steps, the fitted heights are <span class="math">¼ + ⅜c</span> and <span class="math">¼ − ⅜c</span>. Their sum is always ½, even for values of <i>c</i> outside the slider’s range.</p></details>
+</section>
+<section id="question">
+<h2>What happens with a million dots?</h2>
+<div class="story"><h3>One point is easy</h3><div>
+<p>A polynomial’s <strong>degree</strong> is its highest power of <i>x</i>. Allow degree four in our example and the fit can just copy x⁴. To get a lasting problem we need to look at row after row of samples, with more dots and more freedom in each row.</p>
+<p>For any <i>n</i> distinct sample positions, called nodes, there’s a unique polynomial of degree at most <i>n</i> − 1 through the samples. One more degree lets us match <strong>any one extra point</strong>, even with a million samples.</p>
+<details><summary>How one more degree buys a point</summary>
+<p>Take that unique fit <i>L</i>. Multiply together one factor <i>(x − xᵢ)</i> per node to make <i>W</i>. Then <span class="math">L + cW</span> keeps every sample fixed. At any other point <i>t</i>, <i>W(t)</i> is nonzero. Choose <span class="math">c = (f(t) − L(t)) / W(t)</span> to match <i>t</i> exactly.</p></details>
+</div></div>
+<div class="story"><h3>What about a whole interval?</h3><div>
+<p>First pick all the sample positions in [−1, 1] and a degree limit for each row. The number of extra coefficients can grow, provided its fraction of the sample count tends to zero. For example, allow 10 extras for 100 dots and 1,000 extras for a million. The fraction drops from 10% to 0.1%.</p>
+<p>Now comes the surprise. For any such plan, there’s a single continuous curve between −1 and 1 that defeats <strong>every</strong> allowed sequence of fits, even if the fitter sees the entire curve. At almost every position, the fitted heights reach arbitrarily large magnitudes.</p>
+<p>“Almost every” leaves room for exceptions of total length zero. Change the sequence and those exceptions can move. That’s how one point of your choice can stay safe forever.</p>
+<details><summary>The precise statement</summary>
+<p>For each <i>n</i> ≥ 1 fix <i>n</i> distinct nodes in [−1, 1] and fix positive ε<sub>n</sub> tending to zero. There is a continuous <i>f</i> such that every sequence of polynomials <i>p<sub>n</sub></i> matching <i>f</i> at its row’s nodes and satisfying <span class="math">deg p<sub>n</sub> &lt; (1 + ε<sub>n</sub>)n</span> obeys</p>
+<p class="eq">lim sup<sub>n → ∞</sub> |p<sub>n</sub>(x)| = ∞</p>
+<p>for almost every <i>x</i> in [−1, 1]. The values can return near the curve between large excursions. The conclusion rules out convergence on any set of positive length.</p></details>
+</div></div>
+</section>
+<section id="count">
+<h2>How do you check every possible reply?</h2>
+<p class="intro">Go back to the two heights. This time, allow 17 starting values for each. The fitter sees the pair and can slide it anywhere along its diagonal. Which pairs can reach the square?</p>
+<div class="grid-demo">
+<div>
+<canvas id="cloud" role="img" aria-label="A 17 by 17 grid. Larger green points can reach the square. The dashed line shows the choices for the selected point."></canvas>
+<p class="caption">Pick a dot to see its diagonal.</p>
+</div>
+<div>
+<div class="count" id="total" aria-live="polite">79 / 289</div>
+<p class="key">starting pairs can reach the square</p>
+<div class="slider"><div class="range-head"><label for="spread">Grid spacing</label><output for="spread" id="sv">1×</output></div><input type="range" min=".25" max="4" step=".25" id="spread" value="1"></div>
+<div class="fixbuttons"><button data-scale="1">Original spacing</button><button data-scale="4">Spread fourfold</button></div>
+<p class="selection" id="gridinfo" aria-live="polite"></p>
+<details><summary>Choose a pair with sliders</summary>
+<div class="slider"><div class="range-head"><label for="u">Starting height a</label><output for="u spread" id="uv"></output></div><input type="range" id="u" min="-8" max="8" step="1" value="3"></div>
+<div class="slider"><div class="range-head"><label for="v">Starting height b</label><output for="v spread" id="vv"></output></div><input type="range" id="v" min="-8" max="8" step="1" value="-2"></div>
+</details></div></div>
+<div class="story"><h3>Count the diagonals</h3><div>
+<p>A move adds a number <i>s</i> to one height and takes it away from the other. The sum never changes. The best move brings both heights to their average. So the exact test for success is <span class="math">|a + b| ≤ ¼</span>.</p>
+<p>With the original spacing, the sum changes by ⅛ from one diagonal to the next. Five diagonals work. They contain <strong>15 + 16 + 17 + 16 + 15 = 79</strong> dots. At four times the spacing, the sum jumps by ½. Only the 17 pairs on the central diagonal survive.</p>
+<p>That’s the advantage of counting starting pairs. A single picture handles infinitely many replies, including a different reply for every starting pair.</p>
+</div></div>
+</section>
+<section id="peak">
+<h2>Can 30 samples miss a peak of 16?</h2>
+<p class="intro">The grid is a model. To use its idea, small changes at the samples must produce much larger changes between them. Here’s one way that can happen when there’s a gap.</p>
+<div class="duo peak">
+<div>
+<canvas id="mountain" role="img" aria-label="A peak with fixed height 16 and thirty white sample points outside the middle gap. Raising the power narrows the peak."></canvas>
+<p class="caption eq gold">16(1 − x²)<sup id="power">1</sup></p>
+</div>
+<div>
+<p>Raising a number between zero and one to a higher power makes it smaller. At the center, the base of the power stays exactly one.</p>
+<div class="slider"><div class="range-head"><label for="m">Power</label><output for="m" id="mv">1</output></div>
+<input type="range" id="m" min="1" max="14" step="1" value="1"></div>
+<div class="fixbuttons"><button data-m="1">Start at 1</button><button data-m="14">Raise to 14</button></div>
+<p class="selection" id="peakinfo" aria-live="polite"></p>
+</div></div>
+<div class="story"><h3>What if there’s no big gap?</h3><div>
+<p>The proof also handles closely spaced nodes. Each tiny change in a sample can push a nearby fitted height up or down. Choose the signs so those pushes reinforce each other. The hard part is finding enough separated intervals where this works for <em>any</em> arrangement of nodes.</p>
+<p>The example above shows how a peak can hide. A single peak leaves the fitter plenty of freedom. That’s where the grid count comes back.</p></div></div>
+</section>
+<section id="proof">
+<h2>From a few points to almost every point</h2>
+<div class="story"><h3>Many heights at once</h3><div>
+<p>Give each test interval a dial that changes the samples slightly. The fitter has a different set of dials, the extra coefficients. Replace the square by a box with one coordinate per tested height. A successful reply brings all those heights between −<i>T</i> and <i>T</i>.</p>
+<p>For a fixed stage of the proof, the number of intervals grows at least in proportion to the number of nodes. The extra coefficients grow more slowly. Eventually many restrictions remain even after accounting for every possible reply.</p>
+<details><summary>How volume controls the count</summary>
+<p>In the square, a successful reply can slide to an edge. In the box, keep sliding until enough independent faces determine the free coefficients. Record those faces and their signs. The remaining conditions restrict the starting data.</p>
+<p>Two long arrows can span very little area if they point in nearly the same direction. A determinant measures that area, or volume in higher dimensions. Sections 2–7 of the paper bound the volume expansion that remains after the free coefficients are eliminated. The starting data have to land in a small box after this expansion, so only a small fraction of the grid can work.</p>
+<p>More precisely, for <i>s</i> edit dials and <i>k = m + d</i> tested heights, fixing <i>d</i> free coefficients leaves <i>m</i> restrictions. If the reduced map expands volume by at least <i>L<sup>m</sup></i>, the paper obtains the fraction bound <span class="math">4<sup>s</sup> (4T/L)<sup>m</sup></span> on a sufficiently fine grid. The first factor pays for recording faces and signs.</p></details>
+</div></div>
+<div class="story"><h3>Why length enters the proof</h3><div>
+<p>A finite collection of points has zero length. So the count must work wherever a test point lands inside each little interval.</p>
+<p>Suppose every grid choice had a fit that stayed small on too much of the test area. Pick one such fit per choice. In each interval, find the point where the largest number of those fits stay small. That count is at least the average across the interval. Adding the counts would give more successes than the grid bound permits.</p>
+<p>This leaves one choice of sample values that works against <strong>all replies</strong>. While enough length remains where the previous fits stayed small, a new row removes a minimum amount. Repeating this a finite number of times shrinks the remainder for every sequence, even when each loses different pieces.</p>
+<details><summary>Why a later row can reach the remaining set</summary><p>The boundary inside the interval can only occur where a previous nonconstant polynomial hits <i>T</i> or −<i>T</i>. The degree bounds the number of such crossings. A sufficiently fine row has enough test intervals wholly inside the remaining set whenever it is still large. This is the coverage argument in §8.</p></details>
+</div></div>
+<div class="story"><h3>One curve for every row</h3><div>
+<p>Start at zero. Keep every old sample fixed, connect new corrections continuously, and limit the changes to ½, then ¼, then ⅛, and so on. The total is at most one. The whole curve settles down uniformly, so its limit is continuous.</p>
+<p>Now fix any sequence of fits. In the first block, the points where all the fits stay within ±1 have total length less than ½. In the second block use ±2 and ¼, then ±3 and ⅛. Keep going.</p>
+<p>Even adding all the leftover lengths from the third block onward gives at most ¼. Start later and that bound shrinks to zero. So the points that escape infinitely many blocks have total length zero. Everywhere else, some fit in each sufficiently late block exceeds that block’s limit in magnitude.</p>
+<p><strong>One chosen point can stay exact forever. No set of positive length can stay bounded.</strong></p>
+</div></div>
+</section>
+<footer>
+<div><p>Based on the AI-assisted preprint and Lean proof by Miles Wiesenthal.</p>
+<a href="https://www.erdosproblems.com/1152">Original problem</a>
+<a href="https://github.com/wiesenthal/erdos-1152/blob/main/Proof.pdf">Preprint</a>
+<a href="https://github.com/wiesenthal/erdos-1152/blob/main/Solution.lean">Lean proof</a>
+<a href="https://github.com/wiesenthal/erdos-1152/tree/main/explainer">Film and illustrated guide</a></div>
+</footer>
+</main>
+<script>
+
+'use strict';
+const $=id=>document.getElementById(id);
+const color=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
+const bg=color('bg'),fg=color('fg'),soft=color('soft'),axis=color('axis'),grid=color('line'),blue=color('blue'),gold=color('yellow'),green=color('green'),purple=color('purple'),rose=color('rose');
+const pretty=(x,p=4)=>String(Number(x.toFixed(p))).replace('-','−');
+const loop=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function draw(id){
+const c=$(id),r=c.getBoundingClientRect(),w=r.width,h=r.height,z=Math.min(3,window.devicePixelRatio||1);c.width=Math.round(w*z);c.height=Math.round(h*z);
+const ctx=c.getContext('2d');ctx.scale(z,z);ctx.lineJoin='round';ctx.lineCap='round';
+function line(arr,col=grid,s=1,d=[]){ctx.beginPath();arr.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=col;ctx.lineWidth=s;ctx.setLineDash(d);ctx.stroke();ctx.setLineDash([])}
+function rect(x,y,w,h,col,a=1){ctx.globalAlpha=a;ctx.fillStyle=col;ctx.fillRect(x,y,w,h);ctx.globalAlpha=1}
+function dot(x,y,s,col,ed=bg,b=1.7){ctx.beginPath();ctx.arc(x,y,s,0,2*Math.PI);if(col){ctx.fillStyle=col;ctx.fill()}ctx.lineWidth=b;ctx.strokeStyle=ed;ctx.stroke()}
+function text(str,x,y,c=soft,sz=14,align='center'){ctx.fillStyle=c;ctx.font=sz+'px -apple-system, BlinkMacSystemFont, Arial';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(str,x,y)}
+return{w,h,ctx,line,rect,dot,text}}
+function curve(){
+const c=+$('c').value,a=.25+.375*c,b=.25-.375*c;
+const F=x=>x**4,P=x=>x*x+c*(x**3-x);
+$('cv').textContent='c = '+pretty(c,2);document.querySelectorAll('[data-c]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.c===c)));
+$('labA').textContent='a = '+pretty(a,5);$('labB').textContent='b = '+pretty(b,5);
+$('observation').textContent=c===0?'Both gaps are 3/16. Choose “Fix +½” to close the one on the right.':Math.abs(c)===.5?'The '+(c>0?'right':'left')+' gap closes. The other doubles from 3/16 to 3/8.':Math.abs(c)===1?'The chosen point coincides with a white dot. The three original samples still match.':'At −½ the fit gives '+pretty(a,5)+'. At +½ it gives '+pretty(b,5)+'. The target at both points is 1/16.';
+const {w,h,ctx,line,rect,dot,text}=draw('plot');
+const X=x=>w/2+x*(w/2-22),Y=y=>19+(1-y)*(h-58)/1.25;
+for(let i=-4;i<=4;i++){let x=i/4;line([[X(x),Y(-.25)],[X(x),Y(1)]],i===0?axis:grid);if(i%2===0) text(['−1','−½','0','½','1'][i/2+2],X(x),h-17,soft,15)}
+for(let j=-1;j<=4;j++)line([[X(-1),Y(j/4)],[X(1),Y(j/4)]],j===0?axis:grid);
+for(let [f,col] of [[F,blue],[P,gold]])line(loop(501,i=>[X(i/250-1),Y(f(i/250-1))]),col,3);
+for(let x of [-1,0,1])dot(X(x),Y(F(x)),5.8,fg);
+for(let [x,y,key,col] of [[-.5,a,'a',green],[.5,b,'b',purple]]){
+ line([[X(x),Y(1)],[X(x),Y(-.25)]],axis,1.2,[4,5]);line([[X(x),Y(F(x))],[X(x),Y(y)]],col,3);dot(X(x),Y(F(x)),4.6,blue);dot(X(x),Y(y),5.8,col);
+ let tx=X(x)+(x<0?14:-14),ty=Y(y)-21;dot(tx,ty,9,bg,bg);text(key,tx,ty,col,16)
+}
+dot(X(c),Y(F(c)),10,null,gold,2.1);
+const D=draw('pairs'),o=D.w/2,l=Math.min(D.w-62,D.h-69)/2,m=D.h/2+1,k=l/.69,U=x=>o+k*x,V=y=>m-k*y;
+for(let i=-5;i<=5;i++){D.line([[U(i/8),m-l],[U(i/8),m+l]],i===0?axis:grid);D.line([[o-l,V(i/8)],[o+l,V(i/8)]],i===0?axis:grid)}
+D.text('a',o+l+14,m,green,18);D.text('b',o,m-l-16,purple,18);D.rect(U(-.125),V(.125),k/4,k/4,green,.16);D.line([[U(-.125),V(.125)],[U(.125),V(.125)],[U(.125),V(-.125)],[U(-.125),V(-.125)],[U(-.125),V(.125)]],green,2);
+D.line([[U(-.19),V(.69)],[U(.69),V(-.19)]],gold,2.5);D.line([[U(a),V(b)],[U(a),V(0)]],purple,1.5,[4,5]);D.line([[U(a),V(b)],[U(0),V(b)]],green,1.5,[4,5]);D.dot(U(a),m,4.4,green);D.dot(o,V(b),4.4,purple);D.dot(U(a),V(b),7,gold);
+D.dot(U(1/16),V(1/16),4.4,blue);D.text('Both heights within ±⅛',o,m+l+14,green,14);D.line([[o,m+l-3],[o,V(-.125)+4]],green,1,[3,5]);
+}
+function gridView(){
+const {w,h,ctx,line,rect,dot,text}=draw('cloud'),x=w/2,y=h/2,l=Math.min(w,h)/2-27,unit=l/8,R=+$('spread').value,u=+$('u').value,v=+$('v').value,step=R/8;
+const X=i=>x+unit*i,Y=j=>y-unit*j;
+let n=0;const T=1/R;
+ctx.save();ctx.beginPath();ctx.rect(x-l-7,y-l-7,2*l+14,2*l+14);ctx.clip();
+for(let i=-8;i<=8;i+=2){line([[X(i),Y(-8)],[X(i),Y(8)]],i?grid:axis);line([[X(-8),Y(i)],[X(8),Y(i)]],i?grid:axis)}
+ctx.globalAlpha=.08;ctx.fillStyle=green;ctx.beginPath();ctx.moveTo(X(-20),Y(20+2*T));ctx.lineTo(X(20),Y(-20+2*T));ctx.lineTo(X(20),Y(-20-2*T));ctx.lineTo(X(-20),Y(20-2*T));ctx.fill();ctx.globalAlpha=1;
+for(let b of [-2*T,2*T])line([[X(-20),Y(20+b)],[X(20),Y(-20+b)]],green,1);
+rect(X(-T),Y(T),2*T*unit,2*T*unit,green,.2);line([[X(-T),Y(T)],[X(T),Y(T)],[X(T),Y(-T)],[X(-T),Y(-T)],[X(-T),Y(T)]],green,2);
+for(let i=-8;i<=8;i++)for(let j=-8;j<=8;j++){let good=Math.abs(i+j)*step<=.25;if(good)n++;dot(X(i),Y(j),good?Math.min(5,unit*.23):Math.min(3.2,unit*.17),good?green:axis,bg,1)}
+line([[X(-20),Y(20+u+v)],[X(20),Y(-20+u+v)]],gold,2,[5,5]);ctx.restore();
+dot(X(u),Y(v),Math.min(9,unit*.42),gold,bg,2.5);text('a',x+l+17,y,green,17);text('b',x,y-l-16,purple,17);
+$('cloud').grid={x,y,unit};$('sv').textContent=pretty(R)+'×';$('uv').textContent=pretty(u*step,5);$('vv').textContent=pretty(v*step,5);
+$('total').textContent=n+' / 289';
+const avg=(u+v)*step/2;dot(X((u+v)/2),Y((u+v)/2),Math.min(10,unit*.53),null,Math.abs(avg)<=.125?green:rose,2.3);
+$('gridinfo').textContent='From ('+pretty(u*step,5)+', '+pretty(v*step,5)+'), the best shift is '+pretty((v-u)*step/2,6)+'. Both heights become '+pretty(avg,6)+'. '+(Math.abs(avg)<=.125?'The pair reaches the square.':'Even the best choice misses the square.');
+document.querySelectorAll('[data-scale]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.scale===R)));
+}
+function grab(el,change){function handle(e){let r=el.getBoundingClientRect();change(e.clientX-r.left,e.clientY-r.top,r)}el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);handle(e)});el.addEventListener('pointermove',e=>{if(el.hasPointerCapture(e.pointerId))handle(e)})}
+grab($('plot'),(x,y,r)=>{$('c').value=clamp((x-r.width/2)/(r.width/2-22),-1,1);curve()});
+grab($('cloud'),(x,y)=>{const d=$('cloud').grid;$('u').value=clamp(Math.round((x-d.x)/d.unit),-8,8);$('v').value=clamp(Math.round((d.y-y)/d.unit),-8,8);gridView()});
+
+for(let k of ['u','v','spread'])$(k).addEventListener('input',gridView);
+$('c').addEventListener('input',curve);
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{$('c').value=b.dataset.c;curve()}));
+document.querySelectorAll('[data-scale]').forEach(b=>b.addEventListener('click',()=>{$('spread').value=b.dataset.scale;gridView()}));
+function peak(){
+ const m=Number($('m').value),F=x=>16*(1-x*x)**m;
+ const {w,h,line,dot,text}=draw('mountain');
+ const X=x=>w/2+x*(w/2-24),Y=y=>h-37-y*(h-78)/16;
+ for(let j=0;j<=16;j+=4){
+   line([[X(-1),Y(j)],[X(1),Y(j)]],j?grid:axis);
+   text(String(j),X(-1)-6,Y(j),soft,13,'right');
+ }
+ for(let t of [-1,0,1])text(pretty(t),X(t),h-16);
+ for(let k of [1,3,7])if(k<m)line(loop(401,i=>[X(i/200-1),Y(16*(1-(i/200-1)**2)**k)]),grid,1.7);
+ line(loop(501,i=>[X(i/250-1),Y(F(i/250-1))]),gold,3);
+ for(let sign of [-1,1])for(let i=0;i<15;i++){
+    const x=sign*(.62+i*.38/14);
+    dot(X(x),Y(F(x)),Math.min(4,w/118),fg,bg,1);
+ }
+ dot(X(0),Y(16),5,gold);text('Peak 16',X(0),Y(16)-21,gold,16);
+ const top=F(.62),ratio=16/top;
+ $('mv').textContent=$('power').textContent=m;
+ $('peakinfo').textContent='At degree '+(2*m)+', the largest sample is '+top.toFixed(4)+'. The peak is about '+(ratio<10?ratio.toFixed(1):Math.round(ratio))+' times as high.';
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===m)));
+}
+$('m').addEventListener('input',peak);
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{$('m').value=b.dataset.m;peak()}));
+function refresh(){curve();gridView();peak()}
+window.addEventListener('resize',refresh);refresh();
+</script>
+</body>
+</html>

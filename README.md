@@ -8,6 +8,18 @@ Given the values of a function at n distinct points, exactly one polynomial of d
 
 **No.** Fix any triangular array of nodes in [−1, 1] and any positive sequence εₙ tending to zero. There is one continuous function f such that every sequence of interpolants of degree below (1 + εₙ)n fails to converge to f almost everywhere. This answers [Erdős problem 1152](https://www.erdosproblems.com/1152) affirmatively. The exceptional set can depend on the sequence of interpolants.
 
+## Can you fix one more point?
+
+Two curves hit the same three samples. Close the gap on the right and the gap on the left doubles. What happens with a million samples?
+
+[![Closing the gap at one midpoint doubles the gap at the other. Both curves still hit the three white dots.](explainer/images/two-gaps.gif)](explainer/README.md)
+
+- [Read the illustrated guide](explainer/README.md)
+- [Download the film with captions (7:55)](https://raw.githubusercontent.com/wiesenthal/erdos-1152/main/explainer/erdos-1152.mp4)
+- [Download the interactive version](https://github.com/wiesenthal/erdos-1152/raw/refs/heads/main/explainer/interactive.html)
+
+Open the downloaded HTML file in a browser to try all three experiments offline.
+
 ## How the argument works
 
 1. On a new row of nodes, change the data by a small amount while preserving all earlier assignments.
