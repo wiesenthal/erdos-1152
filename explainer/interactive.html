@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Can you recover a curve from more and more samples? Explore Erdős problem 1152 in a short film and three interactive experiments.">
 <title>Erdős problem 1152 — Can you fix one more point?</title>
 <style>
 :root{color-scheme:dark;--bg:#080d17;--fg:#f5f5ef;--soft:#b2c1d3;--line:#25364c;--axis:#687e99;--blue:#60c1ff;--yellow:#ffd565;--green:#65e3b4;--purple:#c49fff;--rose:#ff928b}
@@ -24,6 +25,13 @@ p{margin:0 0 17px;color:var(--soft);text-wrap:pretty}
 strong{font-weight:580;color:var(--fg)}
 section{padding:55px 0;border-bottom:1px solid var(--line);scroll-margin-top:4px}
 #point{padding-top:33px}
+#curves{scroll-margin-top:20px}
+.with-film{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:4%;padding:12px 0 40px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.with-film h1{font-size:clamp(40px,4.2vw,58px)}
+.with-film .player{position:relative;padding-top:max(56.25%,200px)}
+.with-film iframe{position:absolute;inset:0;border:0;width:100%;height:100%}
+.with-film h1 span{white-space:nowrap}
+.with-film a{display:inline-block;font-size:17px;padding:6px 0}
 .intro{font-size:clamp(18px,1.7vw,22px);line-height:1.48;max-width:913px}
 i,.math,.eq,output{font-family:"STIX Two Math","Cambria Math","Times New Roman",serif}
 .eq{font-size:clamp(21px,2.1vw,29px);line-height:1.42;color:var(--fg);letter-spacing:0}
@@ -71,6 +79,7 @@ details .slider{margin:15px 0}
 #gridinfo{min-height:4.8em}
 sub,sup{font-size:.72em;line-height:0}
 @media(max-width:860px){
+.with-film{grid-template-columns:1fr;gap:16px;padding:0 0 30px;margin-bottom:24px}
 main{width:90%}.duo,.grid-demo,.story{grid-template-columns:1fr;gap:18px}
 .experiment{margin-bottom:12px;gap:25px}
 header{gap:7px;padding:16px 0}nav{gap:15px}
@@ -102,12 +111,30 @@ header{padding:15px 0}#point{padding-top:24px}
 <body>
 <main>
 <header><strong>Erdős problem 1152</strong>
-<nav aria-label="Sections"><a href="#point">The curves</a><a href="#count">The grid</a><a href="#peak">The hidden peak</a><a href="#proof">The proof</a></nav>
+<nav aria-label="Sections"><a href="#curves">The curves</a><a href="#count">The grid</a><a href="#peak">The hidden peak</a><a href="#proof">The proof</a></nav>
 </header>
 <section id="point">
-<h1>Can you fix one more point?</h1>
-<p class="intro">Two curves pass through the same three white dots. At first, the <span class="gold">yellow curve</span> is four times as high as the <span class="blue">blue one</span> at ½. Can you close that gap without widening the one at −½?</p>
-<div class="duo experiment">
+<div id="opening">
+<div>
+<h1>Can you fix <span>one more point?</span></h1>
+<p class="intro">Two curves meet at three white dots. At ½ the <span class="gold">yellow curve</span> starts out four times as high as the <span class="blue">blue one</span>. Can you close that gap without widening the gap at −½?</p>
+<a id="watch" hidden href="https://www.youtube.com/watch?v=ZlcXtYQg2kQ">Watch on YouTube (7:55)</a>
+</div>
+<template id="film">
+<div class="player">
+<iframe title="Can you fix one more point? Erdős problem 1152" src="https://www.youtube-nocookie.com/embed/ZlcXtYQg2kQ" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</template>
+</div>
+<script>
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+  const opening = document.getElementById('opening');
+  opening.classList.add('with-film');
+  document.getElementById('watch').hidden = false;
+  opening.append(document.getElementById('film').content);
+}
+</script>
+<div class="duo experiment" id="curves">
 <div class="fitpanel">
 <canvas id="plot" role="img" aria-label="The blue target and yellow fit meet at −1, 0 and 1. Move the slider to see the changes at the two midpoints."></canvas>
 <p class="caption eq"><span class="blue">f(x) = x⁴</span> <span class="gold">p(x) = x² + c(x³ − x)</span></p>

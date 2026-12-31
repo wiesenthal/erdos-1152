@@ -2,9 +2,11 @@
 
 The blue and yellow curves agree at all three white dots. Try to close the gap on the right. What happens on the left?
 
-[![The yellow polynomial moves through the three white dots. Closing either gap makes the other twice as large.](images/two-gaps.gif)](https://raw.githubusercontent.com/wiesenthal/erdos-1152/main/explainer/erdos-1152.mp4)
+[![Watch on YouTube. The yellow polynomial moves through the three white dots. Closing either gap makes the other twice as large.](images/two-gaps.gif)](https://www.youtube.com/watch?v=ZlcXtYQg2kQ)
 
-- [Download the 7:55 film](https://raw.githubusercontent.com/wiesenthal/erdos-1152/main/explainer/erdos-1152.mp4)
+- [Watch on YouTube (7:55)](https://www.youtube.com/watch?v=ZlcXtYQg2kQ)
+- [Watch with the three interactive experiments](https://wiesenthal.github.io/erdos-1152/)
+- [Download the film (MP4)](https://raw.githubusercontent.com/wiesenthal/erdos-1152/main/explainer/erdos-1152.mp4)
 - [English captions](erdos-1152.en.srt)
 - [Download the interactive guide (ZIP)](https://raw.githubusercontent.com/wiesenthal/erdos-1152/main/explainer/erdos-1152-interactive.zip)
 

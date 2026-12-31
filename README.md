@@ -12,8 +12,10 @@ Given the values of a function at n distinct points, exactly one polynomial of d
 
 Two curves hit the same three samples. Close the gap on the right and the gap on the left doubles. What happens with a million samples?
 
-[![Closing the gap at one midpoint doubles the gap at the other. Both curves still hit the three white dots.](explainer/images/two-gaps.gif)](explainer/README.md)
+[![Watch on YouTube. Closing the gap at one midpoint doubles the gap at the other. Both curves still hit the three white dots.](explainer/images/two-gaps.gif)](https://www.youtube.com/watch?v=ZlcXtYQg2kQ)
 
+- [Watch on YouTube (7:55)](https://www.youtube.com/watch?v=ZlcXtYQg2kQ)
+- [Watch with the three interactive experiments](https://wiesenthal.github.io/erdos-1152/)
 - [Read the illustrated guide](explainer/README.md)
 - [Download the film with captions (7:55)](https://raw.githubusercontent.com/wiesenthal/erdos-1152/main/explainer/erdos-1152.mp4)
 - [Download the interactive version (ZIP)](https://raw.githubusercontent.com/wiesenthal/erdos-1152/main/explainer/erdos-1152-interactive.zip)
